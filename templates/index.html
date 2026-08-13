@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>House Price Predictor</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 430px;
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 7px;
+            font-weight: bold;
+            color: #444;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+            background: white;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 13px;
+            border: none;
+            border-radius: 6px;
+            background: #007bff;
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 15px;
+            background: #e9f7ef;
+            border-radius: 6px;
+            text-align: center;
+            color: #155724;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>House Price Predictor</h1>
+
+        <form action="/predict" method="POST">
+
+            <label for="Total_Area">Total Area (sq ft)</label>
+
+<label for="Total_Area">Total Area (sq ft)</label>
+
+<input
+    type="number"
+    id="Total_Area"
+    name="Total_Area"
+    min="1"
+    step="any"
+    placeholder="Enter total area in sq ft"
+    required
+>
+
+
+            <label for="bedrooms">Number of Bedrooms</label>
+
+            <input
+                type="number"
+                id="bedrooms"
+                name="bedrooms"
+                min="1"
+                step="1"
+                placeholder="Enter number of bedrooms"
+                required
+            >
+
+
+            <label for="baths">Number of Bathrooms</label>
+
+            <input
+                type="number"
+                id="baths"
+                name="baths"
+                min="1"
+                step="1"
+                placeholder="Enter number of bathrooms"
+                required
+            >
+
+
+            <label for="location">Location</label>
+
+            <select id="location" name="location" required>
+
+                <option value="" disabled selected>
+                    Select a location
+                </option>
+
+                {% for location in locations %}
+                    <option value="{{ location }}">
+                        {{ location }}
+                    </option>
+                {% endfor %}
+
+            </select>
+
+
+            <button type="submit">
+                Predict House Price
+            </button>
+
+        </form>
+
+
+        {% if prediction %}
+
+            <div class="result">
+                {{ prediction }}
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</body>
+
+</html>
